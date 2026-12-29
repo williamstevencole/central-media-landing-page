@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CentralMedia: proyección para iglesias</title>
+<meta name="description" content="Proyecta canciones, versículos, videos y prédicas en la pantalla de tu iglesia desde una sola computadora.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header class="hero">
+<div class="fondo on" style="background-image:url(aurora.jpg)"></div><div class="fondo" style="background-image:url(nubes.jpg)"></div><div class="fondo" style="background-image:url(rayos.jpg)"></div><div class="fondo" style="background-image:url(seda.jpg)"></div>
+<nav class="ancho"><a class="marca" href="./">Central<b>Media</b></a><div><a href="#app">Cómo es</a><a href="mailto:williamstevencole@gmail.com">Contacto</a></div></nav>
+<div class="centro ancho"><h1>Que toda la iglesia cante</h1><p>CentralMedia proyecta canciones, versículos, videos y prédicas desde una sola computadora.</p><a class="boton" href="mailto:williamstevencole@gmail.com?subject=Quiero%20CentralMedia">Pedir CentralMedia</a></div>
+<fieldset class="fondos"><legend>Cambia el fondo, como en la app</legend>
+<button aria-label="Aurora" aria-pressed="true" style="background-image:url(aurora.jpg)"></button><button aria-label="Nubes" aria-pressed="false" style="background-image:url(nubes.jpg)"></button><button aria-label="Rayos de luz" aria-pressed="false" style="background-image:url(rayos.jpg)"></button><button aria-label="Seda" aria-pressed="false" style="background-image:url(seda.jpg)"></button></fieldset>
+</header>
+<main>
+<section class="app ancho" id="app"><img src="canciones.jpg" width="2160" height="1200" alt="Pantalla de Canciones: la biblioteca a la izquierda, la letra en el centro y lo que se proyecta a la derecha"></section>
+<section class="idea ancho"><div><h2>La misma canción, en dos idiomas</h2><p>Guarda la letra en español y en inglés. Elige cuál se ve en el proyector, o muestra las dos a la vez.</p>
+<div class="idioma" role="group" aria-label="Idioma"><button aria-pressed="false" data-l="es">Español</button><button aria-pressed="false" data-l="en">Inglés</button><button aria-pressed="true" data-l="bi">Las dos</button></div></div>
+<div class="panta" data-l="bi" aria-live="polite"><div><span class="es">¡Santo, santo, santo!<br>Señor omnipotente</span><span class="en" lang="en">Holy, holy, holy!<br>Lord God Almighty</span></div></div></section>
+<section class="idea cel ancho"><figure><img src="celular.jpg" width="780" height="1560" alt="Control desde el celular con los botones Anterior y Siguiente"></figure><div><h2>Pasa la letra desde tu celular</h2><p>Conéctate a la red de la iglesia, escribe el PIN y controla la pantalla desde donde estés.</p></div></section>
+<section class="drive"><div class="ancho"><h2>Tus fotos y videos llegan desde Google Drive</h2><p>Si conectas tu cuenta, CentralMedia descarga las fotos y los videos de la carpeta que elijas y guarda ahí una copia de seguridad de tus canciones, servicios y ajustes.</p><p>Es opcional. Lee cómo se usan tus datos en la <a href="privacidad.html">política de privacidad</a>.</p></div></section>
+<section class="fin ancho"><h2>Pruébalo este domingo</h2><a class="boton" href="mailto:williamstevencole@gmail.com?subject=Quiero%20CentralMedia">Pedir CentralMedia</a></section>
+</main>
+<footer><div class="ancho"><span>CentralMedia</span><a href="privacidad.html">Política de privacidad</a><a href="mailto:williamstevencole@gmail.com">Contacto</a></div></footer>
+<script>
+const f=[...document.querySelectorAll(".fondo")],b=[...document.querySelectorAll(".fondos button")];
+b.forEach((x,i)=>x.onclick=()=>{f.forEach((y,j)=>y.classList.toggle("on",i===j));b.forEach((y,j)=>y.setAttribute("aria-pressed",i===j))});
+const p=document.querySelector(".panta"),l=[...document.querySelectorAll(".idioma button")];l.forEach(x=>x.onclick=()=>{p.dataset.l=x.dataset.l;l.forEach(y=>y.setAttribute("aria-pressed",x===y))});
+</script></body></html>
